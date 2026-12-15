@@ -41,7 +41,8 @@ main[hidden],footer[hidden],.music[hidden]{display:none!important}section{paddin
 .music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:9px;border:1px solid var(--gold);background:#351421;color:#fff7e9;border-radius:999px;padding:12px 17px;box-shadow:var(--shadow);font-size:10px;letter-spacing:.1em}.music span:first-child{font-size:17px;color:var(--gold2)}.status{position:fixed;left:16px;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:29;margin:auto;max-width:420px;text-align:center;background:#fffdf8;color:var(--wine);border:1px solid var(--line);box-shadow:var(--shadow);padding:10px 14px;font-size:11px;line-height:1.5}.status[hidden]{display:none}
 /* REVEAL ANIMATION: content fades into view when observed by JavaScript. */
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
-@media(min-width:650px){.event-grid{grid-template-columns:repeat(3,1fr)}section{padding:100px 24px}.envelope{width:370px;height:225px}}\n@media(max-width:420px){.family-plaque{top:78%;padding:11px 10px;font-size:15px;letter-spacing:0}}
+@media(min-width:650px){.event-grid{grid-template-columns:repeat(3,1fr)}section{padding:100px 24px}.envelope{width:370px;height:225px}}
+@media(max-width:420px){.family-plaque{top:78%;padding:11px 10px;font-size:15px;letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* COVER CUSTOMIZATION: stronger burgundy-and-gold palette. */
@@ -474,6 +475,43 @@ section>.inner{width:100%;max-width:100%}
   .event-slide .intro{margin-bottom:8px}
 }
 
+
+/* SLIDE 5 ROYAL CORNERS: gold filigree corners and a fine inner frame. */
+.royal-countdown{position:relative;overflow:hidden}
+.royal-countdown:before{
+  content:"";position:absolute;inset:12px;
+  border:1px solid #e3ad2855;pointer-events:none;
+}
+.royal-corner{
+  position:absolute;width:92px;height:92px;
+  pointer-events:none;z-index:1;
+  /* inner thin gold L-lines + jewel dots at the ends of the outer arms */
+  background:
+    linear-gradient(#f4c34d,#f4c34d) 11px 11px/66px 1px no-repeat,
+    linear-gradient(#f4c34d,#f4c34d) 11px 11px/1px 66px no-repeat,
+    radial-gradient(circle,#ffe08a 0 3px,transparent 3.5px) 100% 0/9px 9px no-repeat,
+    radial-gradient(circle,#ffe08a 0 3px,transparent 3.5px) 0 100%/9px 9px no-repeat;
+}
+.royal-corner:before{
+  content:"";position:absolute;inset:0;
+  border-top:3px solid #e8b52f;border-left:3px solid #e8b52f;
+  border-radius:16px 0 0 0;
+  filter:drop-shadow(0 0 6px #e9ad2b66);
+}
+.royal-corner:after{
+  content:"❦";position:absolute;top:17px;left:17px;
+  font-size:30px;line-height:1;color:#ffe08a;
+  text-shadow:0 0 12px #e9ad2b99,0 1px 0 #8a5a10;
+}
+.rc-tl{top:14px;left:14px}
+.rc-tr{top:14px;right:14px;transform:scaleX(-1)}
+.rc-bl{bottom:14px;left:14px;transform:scaleY(-1)}
+.rc-br{bottom:14px;right:14px;transform:scale(-1,-1)}
+@media(max-width:430px){
+  .royal-corner{width:74px;height:74px}
+  .royal-corner:after{font-size:24px;top:13px;left:13px}
+}
+
 </style>
 </head>
 <!-- BODY: visible invitation cover, invitation slides, footer, audio, and JavaScript. -->
@@ -534,8 +572,14 @@ section>.inner{width:100%;max-width:100%}
 <!-- SLIDES 3 AND 4: JavaScript inserts the Mehndi and Walima cards into this container. -->
 <div id="eventSlides"></div>
 
-<!-- SLIDE 5: live countdown to the wedding date and time. -->
-<section class="countdown"><div class="inner reveal"><div class="kicker">The days are drawing near</div><h2 class="section-title">Until we say "<strong>قبول ہے</strong>"</h2><div class="timer"><div class="timebox"><strong id="days">--</strong><span>Days</span></div><div class="timebox"><strong id="hours">--</strong><span>Hours</span></div><div class="timebox"><strong id="minutes">--</strong><span>Minutes</span></div><div class="timebox"><strong id="seconds">--</strong><span>Seconds</span></div></div><p class="intro" id="countdownMessage">Counting down to our special day.</p></div></section>
+<!-- SLIDE 5: live countdown to the wedding date and time, framed with royal gold corners. -->
+<section class="countdown royal-countdown">
+  <span class="royal-corner rc-tl" aria-hidden="true"></span>
+  <span class="royal-corner rc-tr" aria-hidden="true"></span>
+  <span class="royal-corner rc-bl" aria-hidden="true"></span>
+  <span class="royal-corner rc-br" aria-hidden="true"></span>
+  <div class="inner reveal"><div class="kicker">The days are drawing near</div><h2 class="section-title">Until we say "<strong>قبول ہے</strong>"</h2><div class="timer"><div class="timebox"><strong id="days">--</strong><span>Days</span></div><div class="timebox"><strong id="hours">--</strong><span>Hours</span></div><div class="timebox"><strong id="minutes">--</strong><span>Minutes</span></div><div class="timebox"><strong id="seconds">--</strong><span>Seconds</span></div></div><p class="intro" id="countdownMessage">Counting down to our special day.</p></div>
+</section>
 
 
 
